@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-phase="focus">
+  <header>
+    <img src="icons/icon48.png" class="logo" alt="">
+    <h1>Focus Tomato</h1>
+    <span id="phasePill" class="pill">Ready</span>
+  </header>
+
+  <section class="timer">
+    <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" class="track"></circle>
+      <circle cx="60" cy="60" r="52" class="progress" id="progress"></circle>
+    </svg>
+    <div class="timer-text">
+      <div class="time" id="time">25:00</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </section>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="controls">
+    <button id="startBtn" class="primary">Start focus</button>
+    <button id="skipBtn" class="ghost">Skip</button>
+    <button id="resetBtn" class="ghost">Reset</button>
+  </div>
+  <p id="msg" class="msg" hidden></p>
+
+  <section class="card">
+    <h2>Blocked during focus</h2>
+    <form id="addForm" class="add">
+      <input id="siteInput" placeholder="e.g. reddit.com" autocomplete="off" spellcheck="false">
+      <button type="submit" class="plus" title="Add site">+</button>
+    </form>
+    <button id="addCurrent" class="link" hidden>+ Block this site: <span id="curHost"></span></button>
+    <ul id="siteList" class="sites"></ul>
+  </section>
+
+  <details class="card" id="settingsBox">
+    <summary>Settings</summary>
+    <div class="grid">
+      <label>Focus (min)<input type="number" id="focusMin" min="1" max="180"></label>
+      <label>Short break (min)<input type="number" id="shortMin" min="1" max="60"></label>
+      <label>Long break (min)<input type="number" id="longMin" min="1" max="90"></label>
+      <label>Long break every<input type="number" id="longEvery" min="1" max="12"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="autoStartBreak"> Start breaks automatically</label>
+    <label class="check"><input type="checkbox" id="autoStartFocus"> Start next focus automatically</label>
+    <label class="check"><input type="checkbox" id="strict"> Strict mode: no pause, skip or reset during focus</label>
+    <button id="saveSettings" class="primary small">Save settings</button>
+  </details>
+
+  <footer id="stats"></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
